@@ -1,0 +1,197 @@
+/* --- Global Settings & Smooth Scrolling --- */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0A192F; /* น้ำเงินเข้ม */
+    color: #E6F1FF;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* --- Canvas สไตล์ สำหรับหิมะ --- */
+#snowCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* อยู่หลังเนื้อหาทั้งหมด */
+    pointer-events: none; /* คลิกทะลุได้ */
+}
+
+/* --- ส่วนตัวอักษรวิ่ง (Marquee) --- */
+.marquee-container {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(93, 231, 198, 0.2);
+}
+
+.marquee-text {
+    display: inline-block;
+    color: #64FFDA; /* สีมินต์ */
+    font-size: 1rem;
+    animation: marquee-spin 20s linear infinite; /* ความเร็ววิ่ง */
+}
+
+/* อนิเมชั่นตัวอักษรวิ่ง */
+@keyframes marquee-spin {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* --- Typography & Colors --- */
+.gradient-text {
+    background: linear-gradient(45deg, #64FFDA, #00B4D8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.pim-link {
+    color: #00B4D8;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.pim-link:hover {
+    color: #64FFDA;
+    text-shadow: 0 0 10px rgba(100, 255, 218, 0.5);
+}
+
+.custom-hr {
+    width: 150px;
+    height: 3px;
+    background: linear-gradient(90deg, #00B4D8, #64FFDA);
+    border: none;
+    opacity: 1;
+}
+
+.section-padding {
+    padding-top: 100px;
+    padding-bottom: 50px;
+}
+
+.section-title {
+    color: #64FFDA;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* --- Navbar --- */
+.custom-navbar {
+    background: rgba(10, 25, 47, 0.9);
+    backdrop-filter: blur(10px);
+}
+
+/* ปรับให้ navbar ที่มี marquee อยู่ด้านบนสุด */
+.navbar-with-marquee {
+    border-bottom: 1px solid rgba(0, 180, 216, 0.2);
+}
+
+.nav-link {
+    color: #CCD6F6 !important;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-link:hover, .nav-link:focus {
+    color: #64FFDA !important;
+}
+
+/* --- Image & Cards --- */
+.profile-img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border: 4px solid #64FFDA;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    background-color: #0A192F; /* กันพื้นหลังบังรูป */
+}
+
+.profile-img:hover {
+    transform: scale(1.05) rotate(5deg);
+    box-shadow: 0 0 20px rgba(100, 255, 218, 0.4);
+}
+
+.bio-text {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #8892B0;
+}
+
+.glass-card {
+    background: rgba(17, 34, 64, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(100, 255, 218, 0.1);
+    color: #E6F1FF;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 180, 216, 0.2);
+}
+
+/* --- Skills Grid --- */
+.skill-card {
+    background: #112240;
+    border: 1px solid #233554;
+    color: #E6F1FF;
+    transition: all 0.3s ease;
+}
+
+.skill-card:hover {
+    background: #1A365D;
+    transform: translateY(-10px);
+    box-shadow: 0 5px 15px rgba(100, 255, 218, 0.15);
+    border-color: #64FFDA;
+}
+
+.custom-progress {
+    background: linear-gradient(90deg, #00B4D8, #64FFDA);
+}
+
+/* --- Contact & Footer --- */
+.contact-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(102, 236, 204, 0.05);
+}
+
+.contact-list li:last-child {
+    border-bottom: none;
+}
+
+.custom-footer {
+    background: #020C1B;
+    border-top: 1px solid rgba(0, 180, 216, 0.2);
+    color: #91a9f3;
+}
+
+/* --- Animations --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeInUp 1s ease-out forwards;
+}
+/* --- สีสำหรับชื่อคณะ --- */
+.faculty-text {
+    color: #00B4D8; /* เปลี่ยนเป็นสีฟ้าสว่างให้เข้ากับธีม */
+    font-weight: 500;
+    margin-top: 10px;
+}
